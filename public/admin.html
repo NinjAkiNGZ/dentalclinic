@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin – Dr. Agila's Dental Clinic</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --teal: #1a7a6e; --teal-dark: #125c53; --teal-light: #eaf4f2;
+      --navy: #0d2b3e; --gold: #b8923a;
+      --cream: #f9f7f4; --white: #fff; --dark: #111827;
+      --muted: #64748b; --border: #e2e8f0;
+      --whatsapp: #25D366; --radius: 12px;
+      --shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; background: var(--cream); color: var(--dark); min-height: 100vh; }
+    a { text-decoration: none; color: inherit; }
+    .hidden { display: none !important; }
+
+    /* LOGIN */
+    .login-wrap {
+      min-height: 100vh; display: flex; align-items: center; justify-content: center;
+      background: var(--navy); padding: 24px;
+    }
+    .login-box {
+      background: #fff; border-radius: 16px; padding: 48px 40px;
+      width: 100%; max-width: 380px; text-align: center;
+      box-shadow: 0 24px 64px rgba(0,0,0,0.2);
+    }
+    .login-mark {
+      width: 56px; height: 56px; background: var(--teal); color: #fff;
+      border-radius: 12px; display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 1.1rem; margin: 0 auto 20px;
+    }
+    .login-box h2 { font-size: 1.4rem; margin-bottom: 6px; }
+    .login-box p { font-size: 0.85rem; color: var(--muted); margin-bottom: 28px; }
+    .login-box input {
+      width: 100%; padding: 12px 16px; border: 1.5px solid var(--border);
+      border-radius: 8px; font-size: 0.9rem; font-family: 'Inter', sans-serif;
+      outline: none; transition: border-color 0.2s; margin-bottom: 16px;
+    }
+    .login-box input:focus { border-color: var(--teal); }
+    .login-error { color: #dc2626; font-size: 0.82rem; margin-bottom: 12px; }
+    .btn-full {
+      width: 100%; padding: 13px; background: var(--teal); color: #fff;
+      border: none; border-radius: 8px; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; font-family: 'Inter', sans-serif; transition: background 0.2s;
+    }
+    .btn-full:hover { background: var(--teal-dark); }
+
+    /* DASHBOARD */
+    .dashboard { display: none; }
+    .dashboard.active { display: block; }
+    .dash-header {
+      background: var(--navy); color: #fff; padding: 0 28px;
+      height: 64px; display: flex; align-items: center; justify-content: space-between;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .dash-brand { display: flex; align-items: center; gap: 12px; }
+    .dash-brand-mark {
+      width: 36px; height: 36px; background: var(--teal); border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.82rem;
+    }
+    .dash-brand span { font-size: 0.95rem; font-weight: 600; }
+    .dash-brand small { font-size: 0.72rem; opacity: 0.6; margin-left: 8px; }
+    .btn-logout {
+      background: rgba(255,255,255,0.1); color: #fff; border: none;
+      padding: 8px 18px; border-radius: 6px; cursor: pointer; font-size: 0.82rem;
+      font-family: 'Inter', sans-serif; transition: background 0.2s;
+    }
+    .btn-logout:hover { background: rgba(255,255,255,0.18); }
+
+    .dash-body { max-width: 1100px; margin: 0 auto; padding: 36px 28px; }
+    .dash-stats {
+      display: grid; grid-template-columns: repeat(4,1fr); gap: 20px; margin-bottom: 36px;
+    }
+    .stat-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; text-align: center;
+    }
+    .stat-num { font-size: 2rem; font-weight: 700; color: var(--teal); line-height: 1; margin-bottom: 4px; }
+    .stat-label { font-size: 0.75rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+
+    .dash-tabs { display: flex; gap: 6px; margin-bottom: 24px; flex-wrap: wrap; }
+    .tab {
+      padding: 9px 20px; border-radius: 6px; border: 1.5px solid var(--border);
+      background: none; cursor: pointer; font-family: 'Inter', sans-serif;
+      font-size: 0.84rem; font-weight: 500; color: var(--muted); transition: all 0.2s;
+    }
+    .tab.active { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+    .appt-card {
+      background: #fff; border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 24px; margin-bottom: 16px;
+    }
+    .ac-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 14px; }
+    .ac-name { font-weight: 700; font-size: 1rem; }
+    .ac-treatment { font-size: 0.8rem; color: var(--muted); margin-top: 3px; }
+    .badge {
+      padding: 4px 12px; border-radius: 50px; font-size: 0.72rem; font-weight: 600;
+    }
+    .badge-pending { background: #fef3c7; color: #92400e; }
+    .badge-confirmed { background: var(--teal-light); color: var(--teal-dark); }
+    .badge-cancelled { background: #fee2e2; color: #991b1b; }
+    .ac-meta {
+      display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.82rem;
+      color: var(--muted); margin-bottom: 16px;
+    }
+    .ac-meta strong { color: var(--dark); }
+    .ac-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .btn-sm {
+      padding: 7px 16px; border-radius: 6px; border: none;
+      font-size: 0.78rem; font-weight: 600; cursor: pointer;
+      font-family: 'Inter', sans-serif; transition: opacity 0.2s;
+    }
+    .btn-sm:hover { opacity: 0.82; }
+    .btn-confirm { background: var(--teal); color: #fff; }
+    .btn-cancel-appt { background: #fee2e2; color: #991b1b; }
+    .btn-reschedule { background: #fef3c7; color: #92400e; }
+    .btn-wa { background: var(--whatsapp); color: #fff; }
+
+    .empty { text-align: center; padding: 60px 0; color: var(--muted); }
+
+    /* Reschedule modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.5);
+      display: flex; align-items: center; justify-content: center; z-index: 999;
+      backdrop-filter: blur(4px);
+    }
+    .modal-box {
+      background: #fff; border-radius: 16px; padding: 36px;
+      width: 90%; max-width: 420px;
+    }
+    .modal-box h3 { margin-bottom: 20px; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+    .form-group label { font-size: 0.8rem; font-weight: 600; }
+    .form-group input, .form-group select {
+      padding: 11px 14px; border: 1.5px solid var(--border); border-radius: 8px;
+      font-size: 0.9rem; font-family: 'Inter', sans-serif; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--teal); }
+    .modal-actions { display: flex; gap: 12px; margin-top: 20px; }
+    .btn-cancel-modal {
+      padding: 11px 24px; border: 1.5px solid var(--border); border-radius: 8px;
+      background: none; cursor: pointer; font-family: 'Inter', sans-serif; font-size: 0.9rem;
+    }
+    @media(max-width:768px) {
+      .dash-stats { grid-template-columns: repeat(2,1fr); }
+    }
+    @media(max-width:480px) {
+      .login-box { padding: 32px 24px; }
+      .dash-stats { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="loginWrap" class="login-wrap">
+  <div class="login-box">
+    <div class="login-mark">DA</div>
+    <h2>Admin Login</h2>
+    <p>Dr. Agila's Dental Clinic — Staff Access Only</p>
+    <input type="password" id="adminPass" placeholder="Enter admin password" />
+    <div class="login-error hidden" id="loginError">Incorrect password. Please try again.</div>
+    <button class="btn-full" onclick="doLogin()">Sign In</button>
+  </div>
+</div>
+
+<!-- DASHBOARD -->
+<div id="dashboard" class="dashboard">
+  <div class="dash-header">
+    <div class="dash-brand">
+      <div class="dash-brand-mark">DA</div>
+      <span>Clinic Dashboard</span>
+      <small>Dr. Agila's Dental Clinic</small>
+    </div>
+    <button class="btn-logout" onclick="logout()">Sign Out</button>
+  </div>
+  <div class="dash-body">
+    <div class="dash-stats">
+      <div class="stat-card"><div class="stat-num" id="statTotal">—</div><div class="stat-label">Total Appointments</div></div>
+      <div class="stat-card"><div class="stat-num" id="statPending" style="color:#d97706">—</div><div class="stat-label">Pending</div></div>
+      <div class="stat-card"><div class="stat-num" id="statConfirmed">—</div><div class="stat-label">Confirmed</div></div>
+      <div class="stat-card"><div class="stat-num" id="statCancelled" style="color:#dc2626">—</div><div class="stat-label">Cancelled</div></div>
+    </div>
+    <div class="dash-tabs">
+      <button class="tab active" onclick="switchTab('all',this)">All</button>
+      <button class="tab" onclick="switchTab('pending',this)">Pending</button>
+      <button class="tab" onclick="switchTab('confirmed',this)">Confirmed</button>
+      <button class="tab" onclick="switchTab('cancelled',this)">Cancelled</button>
+    </div>
+    <div id="apptList"></div>
+  </div>
+</div>
+
+<!-- Reschedule Modal -->
+<div class="modal-bg hidden" id="rescheduleModal">
+  <div class="modal-box">
+    <h3>Reschedule Appointment</h3>
+    <div class="form-group">
+      <label>New Date</label>
+      <input type="date" id="newDate" />
+    </div>
+    <div class="form-group">
+      <label>New Time</label>
+      <select id="newTime">
+        <optgroup label="Morning Session (10 AM – 1 PM)">
+          <option>10:00 AM</option><option>10:30 AM</option>
+          <option>11:00 AM</option><option>11:30 AM</option>
+          <option>12:00 PM</option><option>12:30 PM</option>
+        </optgroup>
+        <optgroup label="Evening Session (4 PM – 9 PM)">
+          <option>04:00 PM</option><option>04:30 PM</option>
+          <option>05:00 PM</option><option>05:30 PM</option>
+          <option>06:00 PM</option><option>06:30 PM</option>
+          <option>07:00 PM</option><option>07:30 PM</option>
+          <option>08:00 PM</option><option>08:30 PM</option>
+        </optgroup>
+      </select>
+    </div>
+    <div class="modal-actions">
+      <button class="btn-full" style="flex:1" onclick="confirmReschedule()">Confirm Reschedule</button>
+      <button class="btn-cancel-modal" onclick="closeReschedule()">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<script>
+let appointments = [];
+let currentRescheduleId = null;
+const today = new Date().toISOString().split('T')[0];
+document.getElementById('newDate').setAttribute('min', today);
+
+async function doLogin() {
+  const pass = document.getElementById('adminPass').value;
+  document.getElementById('loginError').classList.add('hidden');
+  try {
+    const res = await fetch('/api/admin/login', {
+      method: 'POST',
+      headers: {'Content-Type':'application/json'},
+      body: JSON.stringify({password: pass})
+    });
+    const data = await res.json();
+    if (data.success) {
+      sessionStorage.setItem('adminToken', data.token);
+      document.getElementById('loginWrap').classList.add('hidden');
+      document.getElementById('dashboard').classList.add('active');
+      loadAppointments();
+    } else {
+      document.getElementById('loginError').classList.remove('hidden');
+    }
+  } catch {
+    document.getElementById('loginError').textContent = 'Server error. Please try again.';
+    document.getElementById('loginError').classList.remove('hidden');
+  }
+}
+
+document.getElementById('adminPass').addEventListener('keydown', e => {
+  if (e.key === 'Enter') doLogin();
+});
+
+function logout() {
+  sessionStorage.removeItem('adminToken');
+  document.getElementById('loginWrap').classList.remove('hidden');
+  document.getElementById('dashboard').classList.remove('active');
+  document.getElementById('adminPass').value = '';
+}
+
+async function loadAppointments() {
+  const token = sessionStorage.getItem('adminToken');
+  try {
+    const res = await fetch('/api/admin/appointments', {
+      headers: {'Authorization':'Bearer '+token}
+    });
+    appointments = await res.json();
+    updateStats();
+    renderList('all');
+  } catch {
+    document.getElementById('apptList').innerHTML = '<div class="empty">Failed to load appointments.</div>';
+  }
+}
+
+function updateStats() {
+  document.getElementById('statTotal').textContent = appointments.length;
+  document.getElementById('statPending').textContent = appointments.filter(a=>a.status==='pending').length;
+  document.getElementById('statConfirmed').textContent = appointments.filter(a=>a.status==='confirmed').length;
+  document.getElementById('statCancelled').textContent = appointments.filter(a=>a.status==='cancelled').length;
+}
+
+function switchTab(status, btn) {
+  document.querySelectorAll('.tab').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  renderList(status);
+}
+
+function renderList(filter) {
+  const list = document.getElementById('apptList');
+  let data = filter==='all' ? appointments : appointments.filter(a=>a.status===filter);
+  data = [...data].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+  if (!data.length) {
+    list.innerHTML = '<div class="empty">No appointments found.</div>';
+    return;
+  }
+  list.innerHTML = data.map(a => `
+    <div class="appt-card">
+      <div class="ac-header">
+        <div>
+          <div class="ac-name">${a.name}</div>
+          <div class="ac-treatment">${a.treatment}</div>
+        </div>
+        <span class="badge badge-${a.status}">${cap(a.status)}</span>
+      </div>
+      <div class="ac-meta">
+        <span>Date: <strong>${fmtDate(a.date)}</strong></span>
+        <span>Time: <strong>${a.time}</strong></span>
+        <span>Phone: <strong>${a.phone}</strong></span>
+        <span>Email: <strong>${a.email}</strong></span>
+        ${a.firstVisit==='yes'?'<span style="color:var(--gold);font-weight:600">First Visit</span>':''}
+      </div>
+      ${a.notes ? `<div style="font-size:0.82rem;color:var(--muted);background:var(--cream);padding:10px 14px;border-radius:8px;margin-bottom:14px">${a.notes}</div>` : ''}
+      <div class="ac-actions">
+        ${a.status!=='confirmed'?`<button class="btn-sm btn-confirm" onclick="updateStatus('${a.id}','confirmed')">Confirm</button>`:''}
+        ${a.status!=='cancelled'?`<button class="btn-sm btn-cancel-appt" onclick="updateStatus('${a.id}','cancelled')">Cancel</button>`:''}
+        <button class="btn-sm btn-reschedule" onclick="openReschedule('${a.id}')">Reschedule</button>
+        <button class="btn-sm btn-wa" onclick="sendWhatsApp('${a.phone}','${a.name}','${a.date}','${a.time}','${a.treatment}')">WhatsApp</button>
+      </div>
+    </div>`).join('');
+}
+
+function cap(s) { return s.charAt(0).toUpperCase()+s.slice(1); }
+function fmtDate(str) {
+  return new Date(str).toLocaleDateString('en-IN',{weekday:'short',day:'numeric',month:'short',year:'numeric'});
+}
+
+async function updateStatus(id, status) {
+  const token = sessionStorage.getItem('adminToken');
+  try {
+    const res = await fetch(`/api/admin/appointments/${id}`,{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body:JSON.stringify({status})
+    });
+    const data = await res.json();
+    if (data.success) {
+      const a = appointments.find(x=>x.id===id);
+      if (a) a.status = status;
+      updateStats();
+      const activeTab = document.querySelector('.tab.active').textContent.trim().toLowerCase();
+      renderList(activeTab==='all'?'all':activeTab);
+    }
+  } catch { alert('Update failed.'); }
+}
+
+function openReschedule(id) {
+  currentRescheduleId = id;
+  document.getElementById('rescheduleModal').classList.remove('hidden');
+}
+function closeReschedule() {
+  currentRescheduleId = null;
+  document.getElementById('rescheduleModal').classList.add('hidden');
+}
+
+async function confirmReschedule() {
+  if (!currentRescheduleId) return;
+  const newDate = document.getElementById('newDate').value;
+  const newTime = document.getElementById('newTime').value;
+  if (!newDate) { alert('Please select a new date.'); return; }
+  const token = sessionStorage.getItem('adminToken');
+  try {
+    const res = await fetch(`/api/admin/appointments/${currentRescheduleId}/reschedule`,{
+      method:'PATCH',
+      headers:{'Content-Type':'application/json','Authorization':'Bearer '+token},
+      body:JSON.stringify({date:newDate,time:newTime})
+    });
+    const data = await res.json();
+    if (data.success) {
+      const a = appointments.find(x=>x.id===currentRescheduleId);
+      if (a) { a.date=newDate; a.time=newTime; a.status='confirmed'; }
+      updateStats();
+      closeReschedule();
+      const activeTab = document.querySelector('.tab.active').textContent.trim().toLowerCase();
+      renderList(activeTab==='all'?'all':activeTab);
+      alert('Appointment rescheduled. Patient has been notified by email and WhatsApp.');
+    }
+  } catch { alert('Reschedule failed.'); }
+}
+
+function sendWhatsApp(phone, name, date, time, treatment) {
+  const clean = phone.replace(/\D/g,'');
+  const msg = encodeURIComponent(
+    `Dear ${name},\n\nThis is a reminder from Dr. Agila's Dental Clinic.\n\nYour appointment is confirmed:\nDate: ${fmtDate(date)}\nTime: ${time}\nTreatment: ${treatment}\n\nClinic Address: No 45, Renugambal Nagar, Kelambakkam\nPhone: 78452 61103\n\nPlease arrive 10 minutes early. We look forward to seeing you.`
+  );
+  window.open(`https://wa.me/91${clean}?text=${msg}`, '_blank');
+}
+</script>
+</body>
+</html>
